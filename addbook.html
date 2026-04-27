@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add a Book — Book Journal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a href="index.html" class="back-link">
+      <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to shelf
+    </a>
+    <span>Add a book</span>
+  </header>
+  <div class="page-body">
+    <div class="form-col">
+      <div class="field">
+        <label for="title">Title</label>
+        <input type="text" id="title" placeholder="The name of the book…" oninput="refreshPreview()" />
+      </div>
+      <div class="field">
+        <label for="author">Author <span class="optional">(optional)</span></label>
+        <input type="text" id="author" placeholder="Author name…" oninput="refreshPreview()" />
+      </div>
+      <div class="field">
+        <label>Cover Image <span class="optional">(optional)</span></label>
+        <div class="image-type-radio">
+          <label><input type="radio" id="img-type-url" name="img-type" value="url" checked /> URL / link</label>
+          <label><input type="radio" id="img-type-file" name="img-type" value="file" /> Local file</label>
+        </div>
+        <div class="img-panel active" data-panel="url">
+          <input type="url" id="img-url-input" placeholder="https://…" oninput="refreshPreview()" />
+        </div>
+        <div class="img-panel" data-panel="file">
+          <div style="border:2px dashed #ccc5b2; padding:16px; text-align:center; cursor:pointer; background:#e8e3d8; font-size:12px; color:#8a8578;" id="file-drop">
+            Click or drag an image here
+            <input type="file" id="file-image-input" accept="image/*" style="display:none" />
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Cover Colour <span class="optional">(used when no image is set)</span></label>
+        <div class="color-grid" id="color-grid"></div>
+      </div>
+      <div class="field">
+        <label>Rating <span class="optional">(optional)</span></label>
+        <div class="star-row" id="star-row"></div>
+      </div>
+      <div class="field">
+        <label for="description">Review / Notes</label>
+        <textarea id="description" placeholder="What did you think?…" oninput="refreshPreview()"></textarea>
+      </div>
+      <button class="submit-btn" onclick="saveBook()">Add to shelf</button>
+    </div>
+    <div class="preview-col">
+      <p class="preview-label">Preview</p>
+      <div class="book-cover color-cover" id="preview-cover" style="background:#1d2e4a">
+        <div class="cover-text-wrap">
+          <div class="cover-title" style="opacity:0.35">Book title</div>
+        </div>
+      </div>
+      <div class="card-meta">
+        <p class="card-desc" id="preview-desc" style="color:var(--ink-faint);font-style:italic;">Your notes will appear here…</p>
+      </div>
+    </div>
+  </div>
+  <script src="JS.js"></script>
+</body>
+</html>

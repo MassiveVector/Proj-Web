@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Journal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 class="site-title">Book Journal</h1>
+    <a href="addbook.html" class="btn">+ Add a book</a>
+  </header>
+  <div class="subbar">
+    <span class="book-count" id="book-count">0 books</span>
+  </div>
+  <main>
+    <div class="books-grid" id="books-grid"></div>
+  </main>
+  <footer>
+    <p>Book Journal</p>
+    <button class="btn btn-ghost" onclick="document.getElementById('file-input').click()">Import books.txt</button>
+    <input type="file" id="file-input" accept=".txt" style="display:none" onchange="importing(this)" />
+    <button class="btn btn-ghost" onclick="exportBooks()">Export books.txt</button>
+    <button class="btn btn-ghost" style="color:#7a3020;border-color:#ccc5b2;" onclick="clearShelf()">Clear shelf</button>
+  </footer>
+  <script src="JS.js"></script>
+</body>
+</html>
